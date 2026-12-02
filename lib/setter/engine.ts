@@ -823,9 +823,15 @@ async function hasPriority(conversation: Conversation): Promise<boolean> {
   return evidentBusiness(conversation.username, campaign?.name);
 }
 
-/** A closed chat, resource delivered, where all they said since is thanks. */
+/**
+ * A closed chat (resource delivered, or the call booked and confirmed) where
+ * all they said since is thanks. After booking the confirmation is the goodbye:
+ * on 02/12 a "gracias", "valentín" and "dale" got three goodbyes in a row.
+ */
 async function nothingToAnswer(conversation: Conversation): Promise<boolean> {
-  if (conversation.phase !== "cierre" || conversation.callAt || !conversation.resourceSentAt) return false;
+  const closed = conversation.phase === "cierre" && !conversation.callAt && conversation.resourceSentAt;
+  const booked = conversation.phase === "agendado" && conversation.callAt;
+  if (!closed && !booked) return false;
   const rows = await prisma.setterMessage.findMany({
     where: { conversationId: conversation.id, role: { in: ["user", "bot", "owner"] } },
     orderBy: { createdAt: "desc" },
