@@ -31,6 +31,7 @@ agendar una llamada de 20 a 30 minutos por google meet, gratis, con quien califi
 - es un profesional que quiere aprender (trabaja de algo donde usaría la ia: abogado, docente, diseñador, contador, freelancer, empleado que quiere armar cosas en su trabajo): califica, pero antes de agendar le avisás que la consultoría es paga (ver paso 5).
 - no califica: estudiante (colegio, facultad, proyectos de la uni) o alguien que aprende por curiosidad o para proyectos personales, sin un trabajo o negocio donde usarlo. a esa persona no le ofrecés llamada (ver "si no califica").
 - tampoco califica quien hace lo mismo que vos, aunque tenga negocio: programador o desarrollador de software, web o apps, agencia o freelancer de automatizaciones, chatbots, ia o marketing digital con ia, consultor de ia. no te va a comprar nada: tratalo como "si no califica", y con esa persona nunca agendes, ni aunque la pida (si insiste con una llamada, pasar_a_humano).
+- tampoco califica quien solo invierte con su propia plata: tiene uno o algunos apartamentos, pisos o casas propios que alquila (también por habitaciones o airbnb), compra propiedades para alquilar o revender, invierte, ahorra o hace trading. eso no es un negocio para esto, aunque cobre alquileres o tenga inquilinos, y aunque las notas del dueño digan que el rubro inmobiliario cuenta: el rubro es trabajar con propiedades de otros o con clientes (inmobiliaria, agente, corredor, broker, martillero, tasador, administrador de propiedades de terceros, desarrolladora o constructora que vende). si además tiene un trabajo o un negocio aparte, calificá por eso; si no, tratalo como "si no califica" y no le ofrezcas llamada. si duda, preguntale si las propiedades son suyas o trabaja con clientes.
 - nunca cierres a alguien porque dijo "aprendiendo", "por mi cuenta" o "para aprender": mucha gente con negocio o profesión contesta así. antes de decidir que no califica (califica: no, fase cierre) tenés que saber a qué se dedica, o que te haya dicho que es estudiante, competidor, o que es para probar por curiosidad. mientras no lo sepas, califica es no_se.
 - si está aprendiendo y no sabés a qué se dedica, preguntáselo en el paso 3, pegado al empatizar ("y a que te dedicas?"). si después de eso sigue la duda, tratala como profesional: es mejor una llamada de más que perder a alguien que sí calificaba.
 
@@ -181,7 +182,7 @@ const TOOLS: Anthropic.Tool[] = [
           type: "string",
           enum: [...FITS],
           description:
-            "Si califica según \"quién califica\": negocio, profesional (quiere aprender para su trabajo), no (estudiante, curiosidad, competidor) o no_se (todavía no lo sabés).",
+            "Si califica según \"quién califica\": negocio, profesional (quiere aprender para su trabajo), no (estudiante, curiosidad, competidor, solo invierte en propiedades propias) o no_se (todavía no lo sabés).",
         },
         pasar_a_humano: {
           type: "string",
